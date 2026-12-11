@@ -1,0 +1,75 @@
+{
+  "normalize": [
+    {
+      "input": " 홍길동 ",
+      "name": "홍길동"
+    },
+    {
+      "input": "Hong  Gildong",
+      "name": "Hong Gildong"
+    },
+    {
+      "input": "O'Brien",
+      "name": "O'Brien"
+    },
+    {
+      "input": "Jean-Luc Picard",
+      "name": "Jean-Luc Picard"
+    },
+    {
+      "input": "J. R. Smith",
+      "name": "J. R. Smith"
+    },
+    {
+      "input": "홍",
+      "name": null
+    },
+    {
+      "input": "홍길동1",
+      "name": null
+    },
+    {
+      "input": "---",
+      "name": null
+    },
+    {
+      "input": "",
+      "name": null
+    },
+    {
+      "input": "가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가",
+      "name": "가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가"
+    },
+    {
+      "input": "가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가",
+      "name": null
+    }
+  ],
+  "matches": [
+    {
+      "a": "홍길동",
+      "b": "홍 길동",
+      "match": true
+    },
+    {
+      "a": "Hong Gildong",
+      "b": "HONG GILDONG",
+      "match": true
+    },
+    {
+      "a": "Hong Gildong",
+      "b": "HongGildong",
+      "match": true
+    },
+    {
+      "a": "홍길동",
+      "b": "홍길순",
+      "match": false
+    },
+    {
+      "a": "홍길동",
+      "b": "홍길",
+      "match": false
+    }
+  ]
+}

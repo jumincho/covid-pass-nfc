@@ -1,0 +1,38 @@
+{
+  "name": [
+    {
+      "input": "홍길동",
+      "masked": "홍*동"
+    },
+    {
+      "input": "이준",
+      "masked": "이*"
+    },
+    {
+      "input": "남궁민수",
+      "masked": "남**수"
+    },
+    {
+      "input": "John Smith",
+      "masked": "J*** ****h"
+    },
+    {
+      "input": "A",
+      "masked": "*"
+    },
+    {
+      "input": "",
+      "masked": ""
+    }
+  ],
+  "phone": [
+    {
+      "input": "010-1234-5678",
+      "masked": "010-****-5678"
+    },
+    {
+      "input": "011-123-4567",
+      "masked": "011-***-4567"
+    }
+  ]
+}
