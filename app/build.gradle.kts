@@ -27,6 +27,14 @@ fun javaString(value: String): String = "\"" + value.replace("\\", "\\\\").repla
 /** Debug builds fall back to this documented inspector code so the demo works out of the box. */
 val debugInspectorPin = "0000"
 
+/** The Android framework jar for the SDK that ScreenRenderTest renders with (34). */
+val robolectricAndroidAll: Configuration by configurations.creating
+val robolectricJarsDir = layout.buildDirectory.dir("robolectric-jars")
+val robolectricJars = tasks.register<Sync>("robolectricJars") {
+    from(robolectricAndroidAll)
+    into(robolectricJarsDir)
+}
+
 android {
     namespace = "com.jumincho.cvpass"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
@@ -74,7 +82,14 @@ android {
         unitTests {
             // Robolectric renders the screens with the real resources.
             isIncludeAndroidResources = true
-            all { it.useJUnitPlatform() }
+            all {
+                it.useJUnitPlatform()
+                // Gradle fetches and caches the Android framework jar instead of Robolectric
+                // downloading it during the test run, which failed on CI when Maven was slow.
+                it.dependsOn(robolectricJars)
+                it.systemProperty("robolectric.offline", "true")
+                it.systemProperty("robolectric.dependency.dir", robolectricJarsDir.get().asFile.absolutePath)
+            }
         }
     }
 
@@ -141,4 +156,5 @@ dependencies {
     testImplementation(libs.robolectric)
     testImplementation(libs.roborazzi)
     testRuntimeOnly(libs.junit.vintage.engine)
+    robolectricAndroidAll(libs.robolectric.android.all)
 }
