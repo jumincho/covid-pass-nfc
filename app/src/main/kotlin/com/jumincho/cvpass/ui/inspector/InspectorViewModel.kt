@@ -40,7 +40,7 @@ data class InspectorUiState(
     val unlocked: Boolean = false,
     val pin: String = "",
     val pinError: Boolean = false,
-    /** Digits only; the text field formats them. */
+    /** Digits only. The text field formats them. */
     val businessDigits: String = "",
     val numberProblem: BusinessNumber.Problem? = null,
     val date: LocalDate = today,
@@ -51,7 +51,7 @@ data class InspectorUiState(
 
 /**
  * Lets an inspector query a venue's visitor log. The list shows masked names and phone
- * numbers; full details are revealed one entry at a time.
+ * numbers. Full details are revealed one entry at a time.
  */
 class InspectorViewModel(
     private val gate: InspectorGate,

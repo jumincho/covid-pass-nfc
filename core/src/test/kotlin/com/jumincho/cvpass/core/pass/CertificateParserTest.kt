@@ -10,7 +10,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-/** The OCR texts below are synthetic; they mimic layouts and recognition noise. */
+/** The OCR texts below are synthetic. They mimic layouts and recognition noise. */
 class CertificateParserTest {
 
     private val today = LocalDate.of(2021, 10, 20)

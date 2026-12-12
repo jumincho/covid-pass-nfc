@@ -8,7 +8,7 @@ import kotlinx.coroutines.CancellationException
 /** Outcome of [VenueRegistrar.register]. */
 sealed interface VenueRegistrationResult {
 
-    /** The venue was saved and may be used; see [RegisteredVenue.verifiedWithTaxService]. */
+    /** The venue was saved and may be used. See [RegisteredVenue.verifiedWithTaxService]. */
     data class Registered(val venue: RegisteredVenue) : VenueRegistrationResult
 
     /** The tax service did not confirm the registration; [verification] says why. Nothing was saved. */

@@ -41,7 +41,7 @@ import com.jumincho.cvpass.ui.components.ScreenScaffold
 import com.jumincho.cvpass.ui.theme.CvPassTheme
 import java.time.LocalDate
 
-/** Venue registration; calls [onRegistered] once the venue is saved. */
+/** Venue registration. Calls [onRegistered] once the venue is saved. */
 @Composable
 fun OwnerSetupRoute(
     onRegistered: () -> Unit,

@@ -51,7 +51,7 @@ jobs:
           if [ -n "$(git status --porcelain app/schemas)" ]; then
             git status --porcelain app/schemas
             git diff app/schemas
-            echo "::error::The exported Room schema changed; commit the files in app/schemas."
+            echo "::error::The exported Room schema changed. Commit the files in app/schemas."
             exit 1
           fi
 

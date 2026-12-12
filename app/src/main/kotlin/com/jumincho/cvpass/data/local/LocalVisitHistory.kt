@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.time.Instant
 
-/** [VisitHistory] backed by Room; always local, whatever backend the venue log uses. */
+/** [VisitHistory] backed by Room. Always local, whatever backend the venue log uses. */
 class LocalVisitHistory(private val dao: VisitDao) : VisitHistory {
 
     override suspend fun add(visit: Visit) {

@@ -26,7 +26,7 @@ data class OwnerSetupUiState(
     val verifiesWithTaxService: Boolean,
     /** The latest selectable opening date. */
     val today: LocalDate,
-    /** Digits only; the text field formats them. */
+    /** Digits only. The text field formats them. */
     val businessDigits: String = "",
     val representative: String = "",
     val openingDate: LocalDate? = null,
@@ -45,7 +45,7 @@ data class OwnerSetupUiState(
 
 /**
  * Registers the owner's venue with [VenueRegistrar]. The number's checksum is validated as
- * it is typed; the registration is confirmed with the National Tax Service when an API key
+ * it is typed. The registration is confirmed with the National Tax Service when an API key
  * is configured.
  */
 class OwnerSetupViewModel(

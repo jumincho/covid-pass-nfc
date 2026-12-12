@@ -41,7 +41,7 @@ export function ownerStep(app: AppContext): Part {
   const nts = h('p', { class: 'note' }, h('span', { class: 'badge badge-wait' }, t.ntsBadge), ' ', t.ntsNote);
 
   const writeStatus = h('p', { class: 'note', role: 'status' });
-  const writeButton = h('button', { class: 'pixel-button', type: 'button' }, t.nfcWrite);
+  const writeButton = h('button', { class: 'button', type: 'button' }, t.nfcWrite);
   let writing: AbortController | null = null;
   writeButton.addEventListener('click', async () => {
     const venue = venueOf(state);

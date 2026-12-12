@@ -19,7 +19,7 @@ import kotlin.test.assertIs
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-/** Responses follow the shape documented for the public-data portal; they are not recordings. */
+/** Responses follow the shape documented for the public-data portal. They are not recordings. */
 class NtsBusinessRegistryTest {
 
     private val server = MockWebServer()

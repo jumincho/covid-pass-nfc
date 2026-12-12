@@ -66,7 +66,7 @@ internal fun PassCard(profile: VisitorProfile, pass: VerifiedPass?, status: Pass
         if (pass != null) {
             val record = pass.record
             val doses = pluralStringResource(R.plurals.pass_doses, record.doses, record.doses)
-            val summary = if (record.doses > record.primarySeriesDoses) "$doses · ${stringResource(R.string.pass_booster)}" else doses
+            val summary = if (record.doses > record.primarySeriesDoses) "$doses, ${stringResource(R.string.pass_booster)}" else doses
             Text(summary, style = MaterialTheme.typography.titleMedium, color = Color.White, modifier = Modifier.padding(top = 8.dp))
             Text(
                 text = stringResource(R.string.pass_last_dose, formats.date(record.lastDoseDate)),
@@ -96,8 +96,8 @@ private fun PassStatusBadge(status: PassStatus?) {
         )
 
         is PassStatus.NotYetValid -> StatusBadge(
-            label = stringResource(R.string.pass_status_pending, formats.date(status.validFrom)) + " · " +
-                pluralStringResource(R.plurals.pass_days_remaining, status.daysRemaining, status.daysRemaining),
+            label = stringResource(R.string.pass_status_pending, formats.date(status.validFrom)) + " (" +
+                pluralStringResource(R.plurals.pass_days_remaining, status.daysRemaining, status.daysRemaining) + ")",
             containerColor = statusColors.pending,
             contentColor = statusColors.onPending,
             icon = Icons.Outlined.HourglassTop,

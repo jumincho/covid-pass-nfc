@@ -4,7 +4,7 @@ package com.jumincho.cvpass.core.visitor
  * A Korean mobile phone number: `010` followed by eight digits, or one of the legacy
  * `011`/`016`/`017`/`018`/`019` prefixes followed by seven or eight digits.
  *
- * Instances are always valid; obtain one via [parse].
+ * Instances are always valid. Obtain one via [parse].
  */
 @JvmInline
 value class PhoneNumber private constructor(

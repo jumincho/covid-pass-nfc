@@ -14,7 +14,7 @@ import com.jumincho.cvpass.R
 import java.util.Locale
 
 /**
- * Confirms a check-in with a short vibration and a spoken "입장이 완료되었습니다" — or
+ * Confirms a check-in with a short vibration and a spoken "입장이 완료되었습니다", or
  * "Check-in complete" when the device is not set to Korean.
  */
 class CheckInAnnouncer(private val context: Context) {

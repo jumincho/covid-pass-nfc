@@ -39,7 +39,7 @@
     <string name="field_phone_placeholder" translatable="false">010-1234-5678</string>
     <string name="field_phone_error" tools:ignore="TypographyDashes">Enter a Korean mobile number, for example 010-1234-5678.</string>
     <string name="onboarding_privacy">Check-ins are deleted after 28 days. Certificate images are read on this device and never stored.</string>
-    <string name="onboarding_name_change_note">Changing your name removes your verified pass; you will need to verify your certificate again.</string>
+    <string name="onboarding_name_change_note">Changing your name removes your verified pass, so you will need to verify your certificate again.</string>
     <string name="onboarding_save_failed">Your details could not be saved. Try again.</string>
 
     <!-- Vaccination pass -->

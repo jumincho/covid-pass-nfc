@@ -12,8 +12,8 @@ export function checkInStep(app: AppContext, scene: PixelScene, sceneFrame: HTML
 
   const venueLine = h('p', { class: 'venue-line' });
   const clock = h('p', { class: 'clock' });
-  const later = h('button', { class: 'pixel-button is-small', type: 'button' }, t.plusFive);
-  const nextDay = h('button', { class: 'pixel-button is-small', type: 'button' }, t.nextDay);
+  const later = h('button', { class: 'button is-small', type: 'button' }, t.plusFive);
+  const nextDay = h('button', { class: 'button is-small', type: 'button' }, t.nextDay);
   later.addEventListener('click', () => {
     advance(state, 5);
     app.changed();
@@ -23,7 +23,7 @@ export function checkInStep(app: AppContext, scene: PixelScene, sceneFrame: HTML
     app.changed();
   });
 
-  const tapButton = h('button', { class: 'pixel-button is-primary is-large', type: 'button' }, t.tap);
+  const tapButton = h('button', { class: 'button is-primary is-large', type: 'button' }, t.tap);
   tapButton.addEventListener('click', () => {
     const result = tap(state);
     if (!result) return;
@@ -38,7 +38,7 @@ export function checkInStep(app: AppContext, scene: PixelScene, sceneFrame: HTML
   });
 
   const scanStatus = h('p', { class: 'note', role: 'status' });
-  const scanButton = h('button', { class: 'pixel-button', type: 'button' }, t.nfcRead);
+  const scanButton = h('button', { class: 'button', type: 'button' }, t.nfcRead);
   let scanning: AbortController | null = null;
   scanButton.addEventListener('click', async () => {
     scanning?.abort();

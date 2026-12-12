@@ -62,7 +62,7 @@ export class LocalDate {
     return other != null && other.epochDay === this.epochDay;
   }
 
-  /** Whole days from this date to [other]; negative if [other] is earlier. */
+  /** Whole days from this date to [other]. Negative if [other] is earlier. */
   daysUntil(other: LocalDate): number {
     return other.epochDay - this.epochDay;
   }

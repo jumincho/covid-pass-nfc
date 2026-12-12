@@ -3,11 +3,11 @@ package com.jumincho.cvpass.core.business
 /**
  * A Korean business registration number (사업자등록번호).
  *
- * The number has ten digits; the last one is a check digit computed from the first nine
+ * The number has ten digits. The last one is a check digit computed from the first nine
  * with the National Tax Service weights `1 3 7 1 3 7 1 3 5`, plus `⌊d₉ × 5 / 10⌋` for the
  * ninth digit. An instance always holds a well-formed number: obtain one via [parse].
  *
- * A valid checksum only proves the number is well formed, not that the business exists;
+ * A valid checksum only proves the number is well formed, not that the business exists.
  * [NtsBusinessRegistry] asks the tax service for that.
  */
 @JvmInline

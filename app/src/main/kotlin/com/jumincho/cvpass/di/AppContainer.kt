@@ -34,7 +34,7 @@ class AppContainer(context: Context, val config: AppConfig) {
 
     private val appContext = context.applicationContext
 
-    /** Wall clock in the device's time zone; per-day queries use this zone. */
+    /** Wall clock in the device's time zone. Per-day queries use this zone. */
     val clock: Clock = Clock.systemDefaultZone()
 
     val storage: StorageBackend =

@@ -26,7 +26,7 @@ data class ParsedCertificate(
         get() = Vaccine.primarySeriesDoses(vaccines)
 
     /**
-     * Doses received. A booster counts as one dose beyond the primary series; a bare
+     * Doses received. A booster counts as one dose beyond the primary series. A bare
      * "vaccination complete" statement counts as the primary series only when no dose
      * number is printed at all.
      */

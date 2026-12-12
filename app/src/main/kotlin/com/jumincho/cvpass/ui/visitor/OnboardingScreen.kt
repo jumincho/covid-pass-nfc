@@ -38,7 +38,7 @@ import com.jumincho.cvpass.ui.components.MessageTone
 import com.jumincho.cvpass.ui.components.ScreenScaffold
 import com.jumincho.cvpass.ui.theme.CvPassTheme
 
-/** Collects the visitor's name and mobile number; calls [onDone] once they are saved. */
+/** Collects the visitor's name and mobile number. Calls [onDone] once they are saved. */
 @Composable
 fun OnboardingRoute(
     onDone: () -> Unit,

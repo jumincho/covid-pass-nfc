@@ -11,7 +11,7 @@ plugins {
     alias(libs.plugins.roborazzi)
 }
 
-/** Optional settings from the git-ignored `local.properties`; see the README. */
+/** Optional settings from the git-ignored `local.properties`. See the README. */
 val localProperties = Properties().apply {
     val file = rootProject.file("local.properties")
     if (file.isFile) file.inputStream().use(::load)
@@ -83,7 +83,7 @@ android {
         warningsAsErrors = true
         textReport = true
         textOutput = File("stdout")
-        // Versions are pinned on purpose (see gradle/libs.versions.toml); don't report newer releases.
+        // Versions are pinned on purpose (see gradle/libs.versions.toml). Don't report newer releases.
         disable += setOf("AndroidGradlePluginVersion", "GradleDependency", "NewerVersionAvailable", "OldTargetApi")
     }
 }
@@ -135,7 +135,7 @@ dependencies {
     testImplementation(libs.turbine)
     testRuntimeOnly(libs.junit.platform.launcher)
 
-    // Screen tests run on Robolectric, which needs JUnit 4; the vintage engine runs them on the JUnit Platform.
+    // Screen tests run on Robolectric, which needs JUnit 4. The vintage engine runs them on the JUnit Platform.
     testImplementation(libs.compose.ui.test.junit4)
     testImplementation(libs.junit4)
     testImplementation(libs.robolectric)

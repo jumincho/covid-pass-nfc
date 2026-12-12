@@ -20,7 +20,7 @@ import java.util.Base64
 
 /**
  * The single-activity navigation graph. [venueTagPayloads] carries venue tags that the
- * system dispatched to the app; each one opens a fresh check-in on top of the home screen.
+ * system dispatched to the app. Each one opens a fresh check-in on top of the home screen.
  */
 @Composable
 fun CvPassNavHost(

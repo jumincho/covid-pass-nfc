@@ -34,7 +34,7 @@ sealed interface VenueTagDecoding {
  * UTF-8 JSON such as `{"v":1,"id":"1248100998","name":"Cafe Jeonju"}`.
  *
  * `v` versions the format. Readers reject versions newer than [VERSION] so that a future
- * format change fails loudly instead of being misread; unknown fields are ignored so that
+ * format change fails loudly instead of being misread. Unknown fields are ignored so that
  * version 1 can gain optional fields.
  */
 object VenueTagCodec {
@@ -45,7 +45,7 @@ object VenueTagCodec {
     /** Payload format written by this version of the app. */
     const val VERSION: Int = 1
 
-    /** Larger payloads are rejected before parsing; real ones are well under 200 bytes. */
+    /** Larger payloads are rejected before parsing. Real ones are well under 200 bytes. */
     const val MAX_PAYLOAD_BYTES: Int = 512
 
     private val json = Json { ignoreUnknownKeys = true }

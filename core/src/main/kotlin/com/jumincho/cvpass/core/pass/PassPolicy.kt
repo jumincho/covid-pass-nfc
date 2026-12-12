@@ -38,7 +38,7 @@ sealed interface PassStatus {
 /**
  * The entry rule, kept in one place so that it is easy to audit or change.
  *
- * It models Korea's vaccine-pass rule as applied in 2021–22: the primary series (two
+ * It models Korea's vaccine-pass rule as applied in 2021 and 2022: the primary series (two
  * doses, or one of the Janssen vaccine) counts from [WAITING_PERIOD_DAYS] days after its
  * last dose, and a booster counts from the day it is given. The 180-day expiry
  * introduced on 3 January 2022 is not modelled.

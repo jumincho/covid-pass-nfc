@@ -7,7 +7,7 @@ import java.time.LocalDate
 
 /**
  * The venue-side visitor log that inspectors query. Implementations may store it on the
- * device or in a shared backend; dates are interpreted in the implementation's time zone.
+ * device or in a shared backend. Dates are interpreted in the implementation's time zone.
  */
 interface CheckInRepository {
 

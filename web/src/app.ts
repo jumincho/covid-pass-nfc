@@ -128,8 +128,8 @@ export class App {
         h(
           'div',
           { class: 'actions' },
-          h('a', { class: 'pixel-button is-primary is-large', href: '#try' }, t.heroTry),
-          h('a', { class: 'pixel-button is-large', href: REPOSITORY }, t.heroCode),
+          h('a', { class: 'button is-primary is-large', href: '#try' }, t.heroTry),
+          h('a', { class: 'button is-large', href: REPOSITORY }, t.heroCode),
         ),
       ),
       h('figure', { class: 'stage' }, this.heroFrame, h('figcaption', { class: 'stage-caption' }, h('span', {}, t.sceneCaption), replay)),
@@ -305,14 +305,13 @@ function brandMark(): SVGSVGElement {
 
 function medal(): SVGSVGElement {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', '0 0 9 11');
+  svg.setAttribute('viewBox', '0 0 18 22');
   svg.setAttribute('class', 'medal');
   svg.setAttribute('aria-hidden', 'true');
-  svg.setAttribute('shape-rendering', 'crispEdges');
   svg.innerHTML =
-    '<path fill="#5784FF" d="M1 0h3v3H3v1H2V3H1zM5 0h3v3H7v1H6V3H5z"/>' +
-    '<path fill="#9AA6BF" d="M3 4h3v1h1v1h1v3H7v1H6v1H3v-1H2V9H1V6h1V5h1z"/>' +
-    '<path fill="#D9DFEC" d="M3 5h3v1h1v3H6v1H3V9H2V6h1z"/><path fill="#7C87A6" d="M4 6h1v3H4z"/>';
+    '<path fill="#5784FF" d="M3 0h4l2.5 6.5L7 8zM15 0h-4L8.5 6.5 11 8z"/>' +
+    '<circle cx="9" cy="14" r="7" fill="#9AA6BF"/><circle cx="9" cy="14" r="5" fill="#D9DFEC"/>' +
+    '<path fill="#7C87A6" d="M8.2 11.2h1.6v5.6H8.2z"/>';
   return svg;
 }
 

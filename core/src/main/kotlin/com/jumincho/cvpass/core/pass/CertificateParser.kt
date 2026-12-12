@@ -10,19 +10,19 @@ import java.time.LocalDate
  *
  * OCR output has arbitrary line breaks, stray spaces inside words and full-width
  * characters, so the parser is deliberately tolerant. It looks for:
- * - dose markers: `1차`/`2차`/`3차 접종`, `접종차수 2`, `2nd dose`, booster phrases
- *   (`추가 접종`, `추가접종`, `부스터`, `booster`) and `접종완료` ("vaccination complete");
- * - dates written as `2021.10.01`, `2021-10-01`, `2021/10/01` or `2021년 10월 1일`,
+ * - Dose markers: `1차`/`2차`/`3차 접종`, `접종차수 2`, `2nd dose`, booster phrases
+ *   (`추가 접종`, `추가접종`, `부스터`, `booster`) and `접종완료` ("vaccination complete").
+ * - Dates written as `2021.10.01`, `2021-10-01`, `2021/10/01` or `2021년 10월 1일`,
  *   skipping dates labelled as issue, print, birth or validity dates and dates outside
- *   [CAMPAIGN_START]..today;
- * - the holder's name, either where the visitor's profile name appears on its own or
+ *   [CAMPAIGN_START]..today.
+ * - The holder's name, either where the visitor's profile name appears on its own or
  *   after a `성명`/`이름`/`Name` label.
  *
  * Lines about planned doses (`예정`, `예약`) are ignored.
  */
 object CertificateParser {
 
-    /** Korea's COVID-19 vaccination campaign began on this day; earlier dates are not doses. */
+    /** Korea's COVID-19 vaccination campaign began on this day. Earlier dates are not doses. */
     val CAMPAIGN_START: LocalDate = LocalDate.of(2021, 2, 26)
 
     private val INVISIBLE = Regex("[\u200B-\u200D\uFEFF]")
@@ -53,9 +53,9 @@ object CertificateParser {
     /**
      * Parses recognised [text].
      *
-     * @param profileName the visitor's name; used to find the holder's name on layouts that
+     * @param profileName the visitor's name. Used to find the holder's name on layouts that
      *   print it without a label, as the COOV app does.
-     * @param today the current date; later dates cannot be dose dates.
+     * @param today the current date. Later dates cannot be dose dates.
      */
     fun parse(text: String, profileName: String?, today: LocalDate): ParsedCertificate {
         val lines = normalizedLines(text)

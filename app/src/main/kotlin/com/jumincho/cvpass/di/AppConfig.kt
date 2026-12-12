@@ -8,9 +8,9 @@ import com.jumincho.cvpass.data.firebase.FirebaseSettings
  * them has an honest fallback so the app runs without any keys.
  */
 data class AppConfig(
-    /** data.go.kr service key for the National Tax Service API; blank means checksum-only checks. */
+    /** data.go.kr service key for the National Tax Service API. Blank means checksum-only checks. */
     val businessApiKey: String,
-    /** Code that unlocks inspector mode; blank disables it. */
+    /** Code that unlocks inspector mode. Blank disables it. */
     val inspectorPin: String,
     /** Firestore backend, or `null` to keep check-ins on the device. */
     val firebase: FirebaseSettings?,

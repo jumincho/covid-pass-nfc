@@ -1,6 +1,7 @@
 /*
- * CV-PASS demo. Two voices: a pixel world for the story (Galmuri, notched borders, the café
- * scene) and the app's own calm Material look for what the app shows (Pretendard, rounded cards).
+ * CV-PASS demo. The tap at the café door is told as a small pixel scene, the one place where
+ * Galmuri and stepped borders appear. Everything a person reads or presses uses the app's own
+ * calm Material look (Pretendard, rounded corners).
  */
 
 :root {
@@ -23,6 +24,8 @@
   --stop: #8c1d18;
   --stop-bg: #ffdad6;
   --pixel: 3px;
+  --radius: 12px;
+  --radius-sm: 8px;
   --pixel-font: 'Galmuri11', 'Pretendard Variable', system-ui, sans-serif;
   --body-font: 'Pretendard Variable', Pretendard, system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR',
     sans-serif;
@@ -143,7 +146,6 @@ main > section,
 }
 
 .brand-name {
-  font-family: var(--pixel-font);
   font-weight: 700;
   font-size: 24px;
   line-height: 1;
@@ -177,14 +179,10 @@ main > section,
   font-weight: 600;
 }
 
-/* Pixel parts ----------------------------------------------------------- */
+/* Scene frame and buttons ---------------------------------------------- */
 
-/* A border drawn with four offset shadows leaves the corners open: a stepped pixel outline. */
-.pixel-button,
-.step-tab,
-.stage-frame,
-.readout,
-.chip {
+/* A border drawn with four offset shadows leaves the corners open, a stepped pixel outline around the scene. */
+.stage-frame {
   --edge: var(--ink);
   box-shadow:
     0 calc(var(--pixel) * -1) 0 0 var(--edge),
@@ -193,75 +191,72 @@ main > section,
     var(--pixel) 0 0 0 var(--edge);
 }
 
-.pixel-button {
+.button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   min-height: 2.75rem;
-  margin: var(--pixel);
-  padding: 0.5rem 1.1rem 0.65rem;
-  border: 0;
+  padding: 0.5rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
   background: var(--surface);
   color: var(--ink);
+  font: inherit;
   font-weight: 700;
   font-size: 1rem;
   line-height: 1.3;
   text-decoration: none;
-  box-shadow:
-    0 calc(var(--pixel) * -1) 0 0 var(--edge),
-    0 var(--pixel) 0 0 var(--edge),
-    calc(var(--pixel) * -1) 0 0 0 var(--edge),
-    var(--pixel) 0 0 0 var(--edge),
-    inset 0 calc(var(--pixel) * -1) 0 0 var(--sunk);
-  transition: transform 80ms steps(1);
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 120ms ease;
 }
 
-.pixel-button:hover {
+.button:hover {
+  border-color: var(--ink-3);
   background: var(--sky-soft);
   color: var(--ink);
 }
 
-.pixel-button:active:not(:disabled) {
-  transform: translateY(2px);
+.button:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
-.pixel-button.is-primary {
+.button.is-primary {
+  border-color: var(--blue);
   background: var(--blue);
   color: #fff;
-  box-shadow:
-    0 calc(var(--pixel) * -1) 0 0 var(--edge),
-    0 var(--pixel) 0 0 var(--edge),
-    calc(var(--pixel) * -1) 0 0 0 var(--edge),
-    var(--pixel) 0 0 0 var(--edge),
-    inset 0 calc(var(--pixel) * -1) 0 0 var(--navy);
 }
 
-.pixel-button.is-primary:hover {
+.button.is-primary:hover {
+  border-color: var(--blue-press);
   background: var(--blue-press);
   color: #fff;
 }
 
-.pixel-button.is-large {
+.button.is-large {
   min-height: 3.25rem;
-  padding-inline: 1.4rem;
+  padding-inline: 1.5rem;
   font-size: 1.0625rem;
 }
 
-.pixel-button.is-small {
+.button.is-small {
   min-height: 2.25rem;
-  padding: 0.3rem 0.8rem 0.45rem;
+  padding: 0.3rem 0.9rem;
   font-size: 0.9375rem;
 }
 
-.pixel-button:disabled {
-  --edge: var(--line);
+.button:disabled {
+  border-color: var(--line);
   background: var(--sunk);
   color: var(--ink-3);
+  cursor: not-allowed;
 }
 
-.pixel-button:focus-visible {
-  outline-offset: 6px;
+.button:focus-visible {
+  outline-offset: 3px;
 }
 
 /* Hero ------------------------------------------------------------------ */
@@ -361,7 +356,7 @@ main > section,
 /* Sections -------------------------------------------------------------- */
 
 main > section + section {
-  border-top: var(--pixel) solid var(--ink);
+  border-top: 1px solid var(--line);
 }
 
 .sim,
@@ -377,9 +372,9 @@ main > section + section {
 
 .section-title {
   margin: 0 0 0.75rem;
-  font-family: var(--pixel-font);
-  font-weight: 700;
-  font-size: 36px;
+  font-weight: 800;
+  font-size: 2rem;
+  letter-spacing: -0.02em;
   line-height: 1.3;
   letter-spacing: 0;
   color: var(--navy);
@@ -395,9 +390,9 @@ main > section + section {
 .stepper {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: calc(var(--pixel) * 4);
+  gap: 0.75rem;
   margin: 0 0 2.5rem;
-  padding: var(--pixel);
+  padding: 0;
   list-style: none;
 }
 
@@ -416,10 +411,17 @@ main > section + section {
   align-items: center;
   gap: 0.75rem;
   width: 100%;
-  padding: 0.7rem 0.9rem;
-  border: 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   background: var(--surface);
+  color: inherit;
+  font: inherit;
   text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
 }
 
 .step-tab:hover {
@@ -427,6 +429,7 @@ main > section + section {
 }
 
 .step-tab[aria-selected='true'] {
+  border-color: var(--navy);
   background: var(--navy);
   color: #fff;
 }
@@ -439,10 +442,11 @@ main > section + section {
   height: 36px;
   background: var(--sky-soft);
   color: var(--navy);
-  font-family: var(--pixel-font);
-  font-weight: 700;
-  font-size: 24px;
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: 1.05rem;
   line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
 .step-tab[aria-selected='true'] .step-number {
@@ -471,7 +475,7 @@ main > section + section {
 }
 
 .step-panel {
-  padding: var(--pixel);
+  padding: 0;
 }
 
 .step-grid {
@@ -602,25 +606,27 @@ main > section + section {
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: calc(var(--pixel) * 3) calc(var(--pixel) * 4);
-  padding: var(--pixel);
+  gap: 0.5rem;
 }
 
 .chip {
-  --edge: var(--line);
-  padding: 0.35rem 0.75rem;
-  border: 0;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
   background: var(--surface);
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
   font-size: 0.9375rem;
   font-weight: 600;
 }
 
 .chip:hover {
-  --edge: var(--ink-3);
+  border-color: var(--ink-3);
 }
 
 .chip[aria-pressed='true'] {
-  --edge: var(--navy);
+  border-color: var(--navy);
   background: var(--navy);
   color: #fff;
 }
@@ -643,8 +649,9 @@ main > section + section {
 /* Readouts: what the code sees ---------------------------------------- */
 
 .readout {
-  --edge: var(--ink);
-  margin: var(--pixel);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   background: var(--surface);
 }
 
@@ -707,7 +714,6 @@ main > section + section {
 .is-digits .checksum-cell {
   background: var(--navy);
   color: #fff;
-  font-family: var(--pixel-font);
   font-size: 24px;
   font-weight: 700;
   min-height: 2.6rem;
@@ -779,7 +785,6 @@ main > section + section {
   height: 22px;
   background: var(--ink);
   color: #fff;
-  font-family: var(--pixel-font);
   font-size: 12px;
 }
 
@@ -1177,9 +1182,8 @@ main > section + section {
   inset: 0;
   display: grid;
   place-items: center;
-  font-family: var(--pixel-font);
-  font-size: 24px;
-  font-weight: 700;
+  font-size: 1.4rem;
+  font-weight: 800;
   color: var(--wait);
 }
 
@@ -1415,9 +1419,9 @@ main > section + section {
 .vector-count {
   grid-row: 1;
   grid-column: 2;
-  font-family: var(--pixel-font);
-  font-weight: 700;
-  font-size: 24px;
+  font-weight: 800;
+  font-size: 1.4rem;
+  font-variant-numeric: tabular-nums;
   line-height: 1;
   color: var(--navy);
   text-align: right;
@@ -1444,10 +1448,11 @@ main > section + section {
   align-items: center;
   gap: 0.4rem;
   padding: 0.25rem 0.65rem;
+  border-radius: 999px;
   background: var(--navy);
   color: #fff;
-  font-family: var(--pixel-font);
-  font-size: 12px;
+  font-size: 0.8125rem;
+  font-weight: 700;
   line-height: 1.6;
 }
 
@@ -1494,7 +1499,7 @@ main > section + section {
 
 .bottom {
   padding-block: 2.5rem 3.5rem;
-  border-top: var(--pixel) solid var(--ink);
+  border-top: 1px solid var(--line);
   color: var(--ink-2);
   font-size: 0.875rem;
 }
@@ -1510,9 +1515,8 @@ main > section + section {
   gap: 0.5rem;
   margin-bottom: 0.75rem;
   color: var(--ink);
-  font-family: var(--pixel-font);
   font-weight: 700;
-  font-size: 12px;
+  font-size: 1rem;
 }
 
 .bottom-brand .brand-mark {

@@ -5,7 +5,7 @@ import androidx.room.Insert
 import androidx.room.Query
 import kotlinx.coroutines.flow.Flow
 
-/** Queries on [VisitEntity] rows; times are epoch milliseconds. */
+/** Queries on [VisitEntity] rows. Times are epoch milliseconds. */
 @Dao
 interface VisitDao {
 

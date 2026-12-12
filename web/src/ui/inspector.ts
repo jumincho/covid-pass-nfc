@@ -22,7 +22,7 @@ export function inspectorStep(app: AppContext): Part {
     'aria-describedby': `${codeId}-message`,
   });
   const codeMessage = h('p', { id: `${codeId}-message`, class: 'field-message' }, t.gateHint);
-  const unlock = h('button', { class: 'pixel-button is-primary', type: 'submit' }, t.gateUnlock);
+  const unlock = h('button', { class: 'button is-primary', type: 'submit' }, t.gateUnlock);
   const gate = h(
     'form',
     { class: 'gate' },
@@ -56,7 +56,7 @@ export function inspectorStep(app: AppContext): Part {
   });
   const retention = h('div', { class: 'retention' });
   let purgedNow = 0;
-  const skip = h('button', { class: 'pixel-button is-small', type: 'button' }, t.advanceWeek);
+  const skip = h('button', { class: 'button is-small', type: 'button' }, t.advanceWeek);
   skip.addEventListener('click', () => {
     const before = state.purged;
     advance(state, 7 * 24 * 60);
