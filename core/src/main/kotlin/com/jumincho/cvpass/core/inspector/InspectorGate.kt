@@ -9,7 +9,7 @@ import java.security.MessageDigest
  * be extracted from it. A real deployment would authenticate inspectors on a server and
  * enforce access in the backend's rules.
  *
- * @param pin the configured PIN; blank disables inspector mode entirely.
+ * @param pin the configured PIN. Blank disables inspector mode entirely.
  */
 class InspectorGate(pin: String) {
 

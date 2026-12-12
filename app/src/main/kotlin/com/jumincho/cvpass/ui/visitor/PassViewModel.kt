@@ -34,7 +34,7 @@ sealed interface VerificationState {
     /** The certificate was accepted and saved; [status] is the resulting pass status. */
     data class Accepted(val status: PassStatus) : VerificationState
 
-    /** The certificate did not qualify, for [reason]; nothing was saved. */
+    /** The certificate did not qualify, for [reason]. Nothing was saved. */
     data class Rejected(val reason: PassStatus.Reason) : VerificationState
 
     /** The image could not be read at all. */

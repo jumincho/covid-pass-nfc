@@ -11,7 +11,7 @@ plugins {
     alias(libs.plugins.roborazzi)
 }
 
-/** Optional settings from the git-ignored `local.properties`; see the README. */
+/** Optional settings from the git-ignored `local.properties`. See the README. */
 val localProperties = Properties().apply {
     val file = rootProject.file("local.properties")
     if (file.isFile) file.inputStream().use(::load)
@@ -26,6 +26,14 @@ fun javaString(value: String): String = "\"" + value.replace("\\", "\\\\").repla
 
 /** Debug builds fall back to this documented inspector code so the demo works out of the box. */
 val debugInspectorPin = "0000"
+
+/** The Android framework jar for the SDK that ScreenRenderTest renders with (34). */
+val robolectricAndroidAll: Configuration by configurations.creating
+val robolectricJarsDir = layout.buildDirectory.dir("robolectric-jars")
+val robolectricJars = tasks.register<Sync>("robolectricJars") {
+    from(robolectricAndroidAll)
+    into(robolectricJarsDir)
+}
 
 android {
     namespace = "com.jumincho.cvpass"
@@ -74,7 +82,14 @@ android {
         unitTests {
             // Robolectric renders the screens with the real resources.
             isIncludeAndroidResources = true
-            all { it.useJUnitPlatform() }
+            all {
+                it.useJUnitPlatform()
+                // Gradle fetches and caches the Android framework jar instead of Robolectric
+                // downloading it during the test run, which failed on CI when Maven was slow.
+                it.dependsOn(robolectricJars)
+                it.systemProperty("robolectric.offline", "true")
+                it.systemProperty("robolectric.dependency.dir", robolectricJarsDir.get().asFile.absolutePath)
+            }
         }
     }
 
@@ -83,7 +98,7 @@ android {
         warningsAsErrors = true
         textReport = true
         textOutput = File("stdout")
-        // Versions are pinned on purpose (see gradle/libs.versions.toml); don't report newer releases.
+        // Versions are pinned on purpose (see gradle/libs.versions.toml). Don't report newer releases.
         disable += setOf("AndroidGradlePluginVersion", "GradleDependency", "NewerVersionAvailable", "OldTargetApi")
     }
 }
@@ -135,10 +150,11 @@ dependencies {
     testImplementation(libs.turbine)
     testRuntimeOnly(libs.junit.platform.launcher)
 
-    // Screen tests run on Robolectric, which needs JUnit 4; the vintage engine runs them on the JUnit Platform.
+    // Screen tests run on Robolectric, which needs JUnit 4. The vintage engine runs them on the JUnit Platform.
     testImplementation(libs.compose.ui.test.junit4)
     testImplementation(libs.junit4)
     testImplementation(libs.robolectric)
     testImplementation(libs.roborazzi)
     testRuntimeOnly(libs.junit.vintage.engine)
+    robolectricAndroidAll(libs.robolectric.android.all)
 }

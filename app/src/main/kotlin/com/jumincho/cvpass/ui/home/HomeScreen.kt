@@ -141,7 +141,7 @@ private fun visitorStatus(state: HomeUiState): String {
         is PassStatus.NotYetValid -> stringResource(R.string.pass_status_pending, rememberFormats().date(pass.validFrom))
         is PassStatus.Invalid -> stringResource(R.string.pass_status_invalid)
     }
-    return "${profile.name} · $status"
+    return "${profile.name}, $status"
 }
 
 @Composable

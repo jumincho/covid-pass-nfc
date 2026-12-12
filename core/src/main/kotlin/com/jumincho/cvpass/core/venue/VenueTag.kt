@@ -13,7 +13,7 @@ data class VenueTag(val businessNumber: BusinessNumber, val name: String) {
     }
 
     companion object {
-        /** Longest accepted venue name, in characters; keeps the tag payload small. */
+        /** Longest accepted venue name, in characters. Keeps the tag payload small. */
         const val MAX_NAME_LENGTH: Int = 30
 
         private val WHITESPACE = Regex("\\s+")

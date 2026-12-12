@@ -1,0 +1,145 @@
+{
+  "parse": [
+    {
+      "input": "124-81-00998",
+      "digits": "1248100998",
+      "formatted": "124-81-00998"
+    },
+    {
+      "input": "220-81-62517",
+      "digits": "2208162517",
+      "formatted": "220-81-62517"
+    },
+    {
+      "input": "120-81-47521",
+      "digits": "1208147521",
+      "formatted": "120-81-47521"
+    },
+    {
+      "input": "1248100998",
+      "digits": "1248100998",
+      "formatted": "124-81-00998"
+    },
+    {
+      "input": " 124 81 00998 ",
+      "digits": "1248100998",
+      "formatted": "124-81-00998"
+    },
+    {
+      "input": "124-8100-998",
+      "digits": "1248100998",
+      "formatted": "124-81-00998"
+    },
+    {
+      "input": "123-45-67891",
+      "digits": "1234567891",
+      "formatted": "123-45-67891"
+    },
+    {
+      "input": "124-81-0099",
+      "problem": "WRONG_FORMAT"
+    },
+    {
+      "input": "124-81-009981",
+      "problem": "WRONG_FORMAT"
+    },
+    {
+      "input": "124-81-0099a",
+      "problem": "WRONG_FORMAT"
+    },
+    {
+      "input": "124.81.00998",
+      "problem": "WRONG_FORMAT"
+    },
+    {
+      "input": "",
+      "problem": "WRONG_FORMAT"
+    },
+    {
+      "input": "１２４８１００９９８",
+      "problem": "WRONG_FORMAT"
+    },
+    {
+      "input": "124-81-00997",
+      "problem": "CHECKSUM_MISMATCH"
+    },
+    {
+      "input": "000-00-00001",
+      "problem": "CHECKSUM_MISMATCH"
+    }
+  ],
+  "digitsOf": [
+    {
+      "input": "124-81-00998",
+      "digits": "1248100998"
+    },
+    {
+      "input": " 124 81 00998 ",
+      "digits": "1248100998"
+    },
+    {
+      "input": "12481009981234",
+      "digits": "1248100998"
+    },
+    {
+      "input": "124a81",
+      "digits": "12481"
+    },
+    {
+      "input": "１２４",
+      "digits": ""
+    },
+    {
+      "input": "",
+      "digits": ""
+    }
+  ],
+  "problemWhileTyping": [
+    {
+      "digits": "",
+      "problem": null
+    },
+    {
+      "digits": "124810099",
+      "problem": null
+    },
+    {
+      "digits": "1248100997",
+      "problem": "CHECKSUM_MISMATCH"
+    },
+    {
+      "digits": "1248100998",
+      "problem": null
+    }
+  ],
+  "formatPartial": [
+    {
+      "digits": "",
+      "formatted": ""
+    },
+    {
+      "digits": "124",
+      "formatted": "124"
+    },
+    {
+      "digits": "1248",
+      "formatted": "124-8"
+    },
+    {
+      "digits": "12481",
+      "formatted": "124-81"
+    },
+    {
+      "digits": "124810",
+      "formatted": "124-81-0"
+    },
+    {
+      "digits": "1248100998",
+      "formatted": "124-81-00998"
+    },
+    {
+      "digits": "12481009981",
+      "formatted": "124-81-00998"
+    }
+  ]
+}

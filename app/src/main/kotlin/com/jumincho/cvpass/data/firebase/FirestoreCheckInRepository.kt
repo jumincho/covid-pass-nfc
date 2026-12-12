@@ -65,7 +65,7 @@ class FirestoreCheckInRepository(
         awaitClose { registration.remove() }
     }
 
-    /** Expiry is enforced server-side by a TTL policy on `expireAt`; clients never bulk-delete. */
+    /** Expiry is enforced server-side by a TTL policy on `expireAt`. Clients never bulk-delete. */
     override suspend fun deleteOlderThan(cutoff: Instant) = Unit
 
     private fun checkIns(venueId: BusinessNumber): CollectionReference =

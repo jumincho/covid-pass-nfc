@@ -1,7 +1,7 @@
 package com.jumincho.cvpass.core.pass
 
 /**
- * COVID-19 vaccines used in Korea's 2021–22 campaign, with the names a certificate may
+ * COVID-19 vaccines used in Korea's 2021 to 2022 campaign, with the names a certificate may
  * print for them (Korean brand name, English name and international product name).
  */
 enum class Vaccine(

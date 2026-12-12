@@ -9,7 +9,7 @@ sealed interface BusinessVerification {
     data object Valid : BusinessVerification
 
     /**
-     * The registry could not match the details; usually one of the three fields differs
+     * The registry could not match the details. Usually one of the three fields differs
      * from the registered record. [message] is the registry's explanation, if it gave one.
      */
     data class NotMatched(val message: String?) : BusinessVerification

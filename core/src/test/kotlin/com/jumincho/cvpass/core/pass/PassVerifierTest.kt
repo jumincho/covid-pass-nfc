@@ -16,7 +16,7 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertIs
 import kotlin.test.assertNull
 
-/** The certificate texts below are synthetic; they mimic what OCR reads from the COOV app. */
+/** The certificate texts below are synthetic. They mimic what OCR reads from the COOV app. */
 class PassVerifierTest {
 
     private val clock = MutableClock(Instant.parse("2021-10-20T03:00:00Z"), ZoneId.of("Asia/Seoul"))

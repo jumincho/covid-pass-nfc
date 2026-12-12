@@ -4,11 +4,11 @@ rules_version = '2';
 //
 // They describe what a production deployment needs, and they assume Firebase
 // Authentication, which the demo app does not implement:
-//   * visitors sign in (for example anonymously) before they may add a check-in;
-//   * inspectors carry an `inspector: true` custom claim, set by a trusted server
+//   * Visitors sign in (for example anonymously) before they may add a check-in.
+//   * Inspectors carry an `inspector: true` custom claim, set by a trusted server
 //     with the Firebase Admin SDK, and are the only ones who may read visitor logs.
 //     The venue dashboard's live visitor count reads the log too, so owners see it
-//     as unavailable; a deployment would give them, for example, a per-venue
+//     as unavailable. A deployment would give them, for example, a per-venue
 //     counter maintained by the server.
 // Deployed as they are, these rules reject the app's unauthenticated requests.
 //

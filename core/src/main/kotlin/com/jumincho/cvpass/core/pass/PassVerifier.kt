@@ -12,7 +12,7 @@ sealed interface PassVerificationResult {
     /** The certificate qualifies and [pass] was saved; [status] is its status today. */
     data class Accepted(val pass: VerifiedPass, val status: PassStatus) : PassVerificationResult
 
-    /** The certificate does not qualify, for [reason]; nothing was saved. */
+    /** The certificate does not qualify, for [reason]. Nothing was saved. */
     data class Rejected(val reason: PassStatus.Reason) : PassVerificationResult
 
     /** The visitor has not entered their details yet, so there is no name to look for. */

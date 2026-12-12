@@ -20,7 +20,7 @@ import java.io.IOException
 /** Form state for the visitor's name and mobile number. */
 data class OnboardingUiState(
     val name: String = "",
-    /** Digits only; the text field formats them. */
+    /** Digits only. The text field formats them. */
     val phoneDigits: String = "",
     val nameError: Boolean = false,
     val phoneError: Boolean = false,

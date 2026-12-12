@@ -84,7 +84,7 @@
     <string name="checkin_waiting_body">출입구에 있는 CV-PASS 태그에 휴대폰 뒷면을 가까이 대 주세요.</string>
     <string name="checkin_processing">입장 기록 중…</string>
     <string name="checkin_success_title">입장이 완료되었습니다</string>
-    <string name="checkin_success_body">%1$s · %2$s</string>
+    <string name="checkin_success_body">%1$s, %2$s</string>
     <string name="checkin_duplicate_title">이미 입장했습니다</string>
     <string name="checkin_duplicate_body">%2$s에 %1$s에 입장했습니다. 10분 안에 다시 태그하면 같은 방문으로 처리됩니다.</string>
     <string name="checkin_pass_required_title">유효한 접종 증명이 필요합니다</string>
@@ -146,7 +146,7 @@
     <string name="owner_today_visitors">오늘 방문자</string>
     <string name="owner_count_error">방문자 수를 불러올 수 없습니다.</string>
     <string name="owner_write_tag">NFC 태그 만들기</string>
-    <string name="owner_write_tag_hint">NTAG213·215·216 스티커 같은 NFC 태그에 매장 정보를 기록한 뒤 출입구에 붙여 주세요.</string>
+    <string name="owner_write_tag_hint">NTAG213, 215, 216 스티커 같은 NFC 태그에 매장 정보를 기록한 뒤 출입구에 붙여 주세요.</string>
     <string name="owner_write_waiting">휴대폰 뒷면에 태그를 대 주세요…</string>
     <string name="owner_write_success">태그를 만들었습니다. 출입구에 붙여 주세요.</string>
     <string name="owner_write_read_only">읽기 전용 태그입니다.</string>

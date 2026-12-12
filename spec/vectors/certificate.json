@@ -1,0 +1,441 @@
+[
+  {
+    "case": "COOV screenshot, Pfizer, two doses",
+    "text": "코로나19 예방접종 증명서\n홍길동\n1990.01.01\n접종완료\n화이자\n2차 접종\n접종일 2021.08.01\n발급일시 2021.11.26 09:12:40",
+    "profileName": "홍길동",
+    "today": "2021-11-26",
+    "parsed": {
+      "holderName": "홍길동",
+      "highestDose": 2,
+      "booster": false,
+      "seriesComplete": true,
+      "lastDoseDate": "2021-08-01",
+      "vaccines": [
+        "PFIZER"
+      ],
+      "primarySeriesDoses": 2,
+      "doses": 2
+    },
+    "status": {
+      "type": "valid"
+    }
+  },
+  {
+    "case": "COOV screenshot, Moderna, second dose six days ago",
+    "text": "코로나19 예방접종 증명서\n홍길동\n접종완료\n모더나\n2차 접종\n접종일 2021.11.20\n발급일시 2021.11.26 09:12:40",
+    "profileName": "홍길동",
+    "today": "2021-11-26",
+    "parsed": {
+      "holderName": "홍길동",
+      "highestDose": 2,
+      "booster": false,
+      "seriesComplete": true,
+      "lastDoseDate": "2021-11-20",
+      "vaccines": [
+        "MODERNA"
+      ],
+      "primarySeriesDoses": 2,
+      "doses": 2
+    },
+    "status": {
+      "type": "notYetValid",
+      "validFrom": "2021-12-04",
+      "daysRemaining": 8
+    }
+  },
+  {
+    "case": "First dose only",
+    "text": "코로나19 예방접종 증명서\n홍길동\n화이자\n1차 접종\n접종일 2021.10.30",
+    "profileName": "홍길동",
+    "today": "2021-11-26",
+    "parsed": {
+      "holderName": "홍길동",
+      "highestDose": 1,
+      "booster": false,
+      "seriesComplete": false,
+      "lastDoseDate": "2021-10-30",
+      "vaccines": [
+        "PFIZER"
+      ],
+      "primarySeriesDoses": 2,
+      "doses": 1
+    },
+    "status": {
+      "type": "invalid",
+      "reason": "incompleteSeries",
+      "doses": 1,
+      "required": 2
+    }
+  },
+  {
+    "case": "Janssen, one dose completes the series",
+    "text": "코로나19 예방접종 증명서\n홍길동\n접종완료\n얀센\n1차 접종\n접종일 2021.07.10",
+    "profileName": "홍길동",
+    "today": "2021-11-26",
+    "parsed": {
+      "holderName": "홍길동",
+      "highestDose": 1,
+      "booster": false,
+      "seriesComplete": true,
+      "lastDoseDate": "2021-07-10",
+      "vaccines": [
+        "JANSSEN"
+      ],
+      "primarySeriesDoses": 1,
+      "doses": 1
+    },
+    "status": {
+      "type": "valid"
+    }
+  },
+  {
+    "case": "Booster counts from the day it is given",
+    "text": "코로나19 예방접종 증명서\n홍길동\n추가 접종 (3차)\n화이자\n접종일 2021.11.25",
+    "profileName": "홍길동",
+    "today": "2021-11-26",
+    "parsed": {
+      "holderName": "홍길동",
+      "highestDose": 3,
+      "booster": true,
+      "seriesComplete": false,
+      "lastDoseDate": "2021-11-25",
+      "vaccines": [
+        "PFIZER"
+      ],
+      "primarySeriesDoses": 2,
+      "doses": 3
+    },
+    "status": {
+      "type": "valid"
+    }
+  },
+  {
+    "case": "Certificate of someone else",
+    "text": "예방접종증명서\n성명 김철수\n2차 접종\n아스트라제네카\n접종일 2021.08.19",
+    "profileName": "홍길동",
+    "today": "2021-11-26",
+    "parsed": {
+      "holderName": "김철수",
+      "highestDose": 2,
+      "booster": false,
+      "seriesComplete": false,
+      "lastDoseDate": "2021-08-19",
+      "vaccines": [
+        "ASTRAZENECA"
+      ],
+      "primarySeriesDoses": 2,
+      "doses": 2
+    },
+    "status": {
+      "type": "invalid",
+      "reason": "nameMismatch",
+      "nameOnCertificate": "김철수"
+    }
+  },
+  {
+    "case": "Labelled certificate with a table of doses",
+    "text": "예방접종증명서 (Certificate of Vaccination)\n성명(Name) 홍길동 HONG GILDONG\n생년월일(Date of Birth) 1985-03-12\n접종명 차수 접종일 백신명\n코로나19 1차 2021-06-10 아스트라제네카\n코로나19 2차 2021-08-19 아스트라제네카\n발급일 2021-10-01",
+    "profileName": "홍길동",
+    "today": "2021-10-20",
+    "parsed": {
+      "holderName": "홍길동",
+      "highestDose": 2,
+      "booster": false,
+      "seriesComplete": false,
+      "lastDoseDate": "2021-08-19",
+      "vaccines": [
+        "ASTRAZENECA"
+      ],
+      "primarySeriesDoses": 2,
+      "doses": 2
+    },
+    "status": {
+      "type": "valid"
+    }
+  },
+  {
+    "case": "English certificate",
+    "text": "COVID-19 Vaccination Certificate\nName: HONG GILDONG\nVaccine: Pfizer-BioNTech (Comirnaty)\nDose 2\nDate of vaccination: 2021-08-15\nDate of issue: 2021-10-01",
+    "profileName": "Hong Gildong",
+    "today": "2021-10-20",
+    "parsed": {
+      "holderName": "Hong Gildong",
+      "highestDose": 2,
+      "booster": false,
+      "seriesComplete": false,
+      "lastDoseDate": "2021-08-15",
+      "vaccines": [
+        "PFIZER"
+      ],
+      "primarySeriesDoses": 2,
+      "doses": 2
+    },
+    "status": {
+      "type": "valid"
+    }
+  },
+  {
+    "case": "OCR noise without a name",
+    "text": "코 로 나 19\n2 차\n접종\n접종 일자\n2021 . 08 . 15",
+    "profileName": "홍길동",
+    "today": "2021-10-20",
+    "parsed": {
+      "holderName": null,
+      "highestDose": 2,
+      "booster": false,
+      "seriesComplete": false,
+      "lastDoseDate": "2021-08-15",
+      "vaccines": [],
+      "primarySeriesDoses": 2,
+      "doses": 2
+    },
+    "status": {
+      "type": "invalid",
+      "reason": "nameNotFound"
+    }
+  },
+  {
+    "case": "Empty text",
+    "text": "",
+    "profileName": "홍길동",
+    "today": "2021-10-20",
+    "parsed": {
+      "holderName": null,
+      "highestDose": 0,
+      "booster": false,
+      "seriesComplete": false,
+      "lastDoseDate": null,
+      "vaccines": [],
+      "primarySeriesDoses": 2,
+      "doses": 0
+    },
+    "status": {
+      "type": "invalid",
+      "reason": "nameNotFound"
+    }
+  },
+  {
+    "case": "Planned second dose is ignored",
+    "text": "홍길동\n1차 접종 2021.08.01\n2차 접종 예정일 2021.09.12",
+    "profileName": "홍길동",
+    "today": "2021-10-20",
+    "parsed": {
+      "holderName": "홍길동",
+      "highestDose": 1,
+      "booster": false,
+      "seriesComplete": false,
+      "lastDoseDate": "2021-08-01",
+      "vaccines": [],
+      "primarySeriesDoses": 2,
+      "doses": 1
+    },
+    "status": {
+      "type": "invalid",
+      "reason": "incompleteSeries",
+      "doses": 1,
+      "required": 2
+    }
+  },
+  {
+    "case": "Dose without a date",
+    "text": "홍길동\n2차 접종",
+    "profileName": "홍길동",
+    "today": "2021-10-20",
+    "parsed": {
+      "holderName": "홍길동",
+      "highestDose": 2,
+      "booster": false,
+      "seriesComplete": false,
+      "lastDoseDate": null,
+      "vaccines": [],
+      "primarySeriesDoses": 2,
+      "doses": 2
+    },
+    "status": {
+      "type": "invalid",
+      "reason": "noDoseDate"
+    }
+  },
+  {
+    "case": "Date without a dose",
+    "text": "홍길동\n2021.08.15",
+    "profileName": "홍길동",
+    "today": "2021-10-20",
+    "parsed": {
+      "holderName": "홍길동",
+      "highestDose": 0,
+      "booster": false,
+      "seriesComplete": false,
+      "lastDoseDate": "2021-08-15",
+      "vaccines": [],
+      "primarySeriesDoses": 2,
+      "doses": 0
+    },
+    "status": {
+      "type": "invalid",
+      "reason": "noDoseFound"
+    }
+  },
+  {
+    "case": "Full-width characters",
+    "text": "홍길동\n2차 접종\n접종일：２０２１．１０．０１",
+    "profileName": "홍길동",
+    "today": "2021-10-20",
+    "parsed": {
+      "holderName": "홍길동",
+      "highestDose": 2,
+      "booster": false,
+      "seriesComplete": false,
+      "lastDoseDate": "2021-10-01",
+      "vaccines": [],
+      "primarySeriesDoses": 2,
+      "doses": 2
+    },
+    "status": {
+      "type": "valid"
+    }
+  },
+  {
+    "case": "Janssen booster",
+    "text": "홍길동\n얀센\n추가접종 2021.10.01",
+    "profileName": "홍길동",
+    "today": "2021-10-20",
+    "parsed": {
+      "holderName": "홍길동",
+      "highestDose": 0,
+      "booster": true,
+      "seriesComplete": false,
+      "lastDoseDate": "2021-10-01",
+      "vaccines": [
+        "JANSSEN"
+      ],
+      "primarySeriesDoses": 1,
+      "doses": 2
+    },
+    "status": {
+      "type": "valid"
+    }
+  },
+  {
+    "case": "The keyword closest to a date decides its meaning",
+    "text": "홍길동 2차\n접종증명서 발급일 2021.10.18 최종 접종일 2021.08.15",
+    "profileName": "홍길동",
+    "today": "2021-10-20",
+    "parsed": {
+      "holderName": "홍길동",
+      "highestDose": 2,
+      "booster": false,
+      "seriesComplete": false,
+      "lastDoseDate": "2021-08-15",
+      "vaccines": [],
+      "primarySeriesDoses": 2,
+      "doses": 2
+    },
+    "status": {
+      "type": "valid"
+    }
+  },
+  {
+    "case": "Name with particles and spaces",
+    "text": "홍 길 동님의 예방접종 증명서\n2차 접종 2021년 10월 1일(금)",
+    "profileName": "홍길동",
+    "today": "2021-10-20",
+    "parsed": {
+      "holderName": "홍길동",
+      "highestDose": 2,
+      "booster": false,
+      "seriesComplete": false,
+      "lastDoseDate": "2021-10-01",
+      "vaccines": [],
+      "primarySeriesDoses": 2,
+      "doses": 2
+    },
+    "status": {
+      "type": "valid"
+    }
+  },
+  {
+    "case": "Dates before the campaign or after today are skipped",
+    "text": "홍길동\n2차 접종\n접종일 2021.02.25\n접종일 2021.10.21\n접종일 2021.03.02",
+    "profileName": "홍길동",
+    "today": "2021-10-20",
+    "parsed": {
+      "holderName": "홍길동",
+      "highestDose": 2,
+      "booster": false,
+      "seriesComplete": false,
+      "lastDoseDate": "2021-03-02",
+      "vaccines": [],
+      "primarySeriesDoses": 2,
+      "doses": 2
+    },
+    "status": {
+      "type": "valid"
+    }
+  },
+  {
+    "case": "Impossible dates are skipped",
+    "text": "홍길동\n2차 접종\n접종일 2021.13.01\n접종일 2021.02.30",
+    "profileName": "홍길동",
+    "today": "2021-10-20",
+    "parsed": {
+      "holderName": "홍길동",
+      "highestDose": 2,
+      "booster": false,
+      "seriesComplete": false,
+      "lastDoseDate": null,
+      "vaccines": [],
+      "primarySeriesDoses": 2,
+      "doses": 2
+    },
+    "status": {
+      "type": "invalid",
+      "reason": "noDoseDate"
+    }
+  },
+  {
+    "case": "Label on the line above a bare date",
+    "text": "홍길동\n2차 접종\n발급일\n2021.10.18\n최종 접종일\n2021.08.15",
+    "profileName": "홍길동",
+    "today": "2021-10-20",
+    "parsed": {
+      "holderName": "홍길동",
+      "highestDose": 2,
+      "booster": false,
+      "seriesComplete": false,
+      "lastDoseDate": "2021-08-15",
+      "vaccines": [],
+      "primarySeriesDoses": 2,
+      "doses": 2
+    },
+    "status": {
+      "type": "valid"
+    }
+  },
+  {
+    "case": "Every vaccine used in Korea",
+    "text": "홍길동\n화 이 자 / 모더나 / AstraZeneca / 얀센 / Novavax",
+    "profileName": "홍길동",
+    "today": "2021-10-20",
+    "parsed": {
+      "holderName": "홍길동",
+      "highestDose": 0,
+      "booster": false,
+      "seriesComplete": false,
+      "lastDoseDate": null,
+      "vaccines": [
+        "PFIZER",
+        "MODERNA",
+        "ASTRAZENECA",
+        "JANSSEN",
+        "NOVAVAX"
+      ],
+      "primarySeriesDoses": 2,
+      "doses": 0
+    },
+    "status": {
+      "type": "invalid",
+      "reason": "noDoseFound"
+    }
+  }
+]

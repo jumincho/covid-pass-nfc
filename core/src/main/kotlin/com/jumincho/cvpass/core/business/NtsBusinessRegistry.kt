@@ -26,7 +26,7 @@ import kotlin.coroutines.resumeWithException
  *
  * @param serviceKey the data.go.kr service key. Both the "Encoding" and the "Decoding"
  *   variant shown on the portal are accepted.
- * @param httpClient client used for the call; configure its timeouts to taste.
+ * @param httpClient client used for the call. Configure its timeouts to taste.
  * @param baseUrl scheme and host of the API, replaceable for tests.
  */
 class NtsBusinessRegistry(

@@ -1,0 +1,94 @@
+[
+  {
+    "doses": 2,
+    "primarySeriesDoses": 2,
+    "lastDoseDate": "2021-08-01",
+    "today": "2021-08-01",
+    "status": {
+      "type": "notYetValid",
+      "validFrom": "2021-08-15",
+      "daysRemaining": 14
+    }
+  },
+  {
+    "doses": 2,
+    "primarySeriesDoses": 2,
+    "lastDoseDate": "2021-08-01",
+    "today": "2021-08-14",
+    "status": {
+      "type": "notYetValid",
+      "validFrom": "2021-08-15",
+      "daysRemaining": 1
+    }
+  },
+  {
+    "doses": 2,
+    "primarySeriesDoses": 2,
+    "lastDoseDate": "2021-08-01",
+    "today": "2021-08-15",
+    "status": {
+      "type": "valid"
+    }
+  },
+  {
+    "doses": 2,
+    "primarySeriesDoses": 2,
+    "lastDoseDate": "2021-12-25",
+    "today": "2022-01-01",
+    "status": {
+      "type": "notYetValid",
+      "validFrom": "2022-01-08",
+      "daysRemaining": 7
+    }
+  },
+  {
+    "doses": 1,
+    "primarySeriesDoses": 1,
+    "lastDoseDate": "2021-07-10",
+    "today": "2021-07-23",
+    "status": {
+      "type": "notYetValid",
+      "validFrom": "2021-07-24",
+      "daysRemaining": 1
+    }
+  },
+  {
+    "doses": 1,
+    "primarySeriesDoses": 1,
+    "lastDoseDate": "2021-07-10",
+    "today": "2021-07-24",
+    "status": {
+      "type": "valid"
+    }
+  },
+  {
+    "doses": 1,
+    "primarySeriesDoses": 2,
+    "lastDoseDate": "2021-07-10",
+    "today": "2021-11-26",
+    "status": {
+      "type": "invalid",
+      "reason": "incompleteSeries",
+      "doses": 1,
+      "required": 2
+    }
+  },
+  {
+    "doses": 3,
+    "primarySeriesDoses": 2,
+    "lastDoseDate": "2021-11-25",
+    "today": "2021-11-25",
+    "status": {
+      "type": "valid"
+    }
+  },
+  {
+    "doses": 2,
+    "primarySeriesDoses": 1,
+    "lastDoseDate": "2021-10-01",
+    "today": "2021-10-01",
+    "status": {
+      "type": "valid"
+    }
+  }
+]

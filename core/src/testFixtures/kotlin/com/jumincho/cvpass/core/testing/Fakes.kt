@@ -34,7 +34,7 @@ class MutableClock(private var now: Instant, private val zone: ZoneId) : Clock()
     override fun withZone(zone: ZoneId): Clock = MutableClock(now, zone)
 }
 
-/** In-memory [CheckInRepository]; set [failure] to make writes and reads throw. */
+/** In-memory [CheckInRepository]. Set [failure] to make writes and reads throw. */
 class InMemoryCheckInRepository(private val zone: ZoneId) : CheckInRepository {
     private val state = MutableStateFlow(emptyList<CheckIn>())
 
@@ -93,7 +93,7 @@ class InMemoryVisitHistory : VisitHistory {
     }
 }
 
-/** In-memory [VisitorStore]; set [failure] to make writes throw. */
+/** In-memory [VisitorStore]. Set [failure] to make writes throw. */
 class InMemoryVisitorStore(
     profile: VisitorProfile? = null,
     pass: VerifiedPass? = null,
@@ -131,7 +131,7 @@ class InMemoryVisitorStore(
     }
 }
 
-/** In-memory [VenueStore]; set [failure] to make writes throw. */
+/** In-memory [VenueStore]. Set [failure] to make writes throw. */
 class InMemoryVenueStore(venue: RegisteredVenue? = null) : VenueStore {
     private val state = MutableStateFlow(venue)
 

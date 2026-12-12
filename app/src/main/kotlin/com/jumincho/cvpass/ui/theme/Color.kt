@@ -12,7 +12,7 @@ object BrandColors {
     /** The icon's wordmark. */
     val Blue = Color(0xFF5784FF)
 
-    /** The light theme's primary colour; also the end of the pass card's gradient. */
+    /** The light theme's primary colour. Also the end of the pass card's gradient. */
     val DeepBlue = Color(0xFF2B57D6)
 }
 

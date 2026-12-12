@@ -1,0 +1,41 @@
+{
+  "duplicateWindowMinutes": 10,
+  "duplicate": [
+    {
+      "previous": null,
+      "now": "2021-11-26T03:00:00Z",
+      "duplicate": false
+    },
+    {
+      "previous": "2021-11-26T03:00:00Z",
+      "now": "2021-11-26T03:00:00Z",
+      "duplicate": true
+    },
+    {
+      "previous": "2021-11-26T02:50:01Z",
+      "now": "2021-11-26T03:00:00Z",
+      "duplicate": true
+    },
+    {
+      "previous": "2021-11-26T02:50:00Z",
+      "now": "2021-11-26T03:00:00Z",
+      "duplicate": false
+    },
+    {
+      "previous": "2021-11-26T03:01:00Z",
+      "now": "2021-11-26T03:00:00Z",
+      "duplicate": false
+    }
+  ],
+  "retentionDays": 28,
+  "retention": [
+    {
+      "now": "2021-11-26T03:00:00Z",
+      "cutoff": "2021-10-29T03:00:00Z"
+    },
+    {
+      "now": "2022-03-01T00:00:00Z",
+      "cutoff": "2022-02-01T00:00:00Z"
+    }
+  ]
+}

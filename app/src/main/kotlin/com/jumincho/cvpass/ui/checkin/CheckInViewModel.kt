@@ -69,7 +69,7 @@ class CheckInViewModel(
         if (initialPayload != null) viewModelScope.launch { process(initialPayload) }
     }
 
-    /** Handles a tag read by reader mode. Safe to call from any thread; work happens on the main thread. */
+    /** Handles a tag read by reader mode. Safe to call from any thread. Work happens on the main thread. */
     fun onTagRead(result: TagReadResult) {
         viewModelScope.launch {
             when (result) {

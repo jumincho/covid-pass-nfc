@@ -6,7 +6,7 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import kotlinx.coroutines.flow.Flow
 
-/** Queries on [CheckInEntity] rows; times are epoch milliseconds, ranges half-open. */
+/** Queries on [CheckInEntity] rows. Times are epoch milliseconds, ranges half-open. */
 @Dao
 interface CheckInDao {
 

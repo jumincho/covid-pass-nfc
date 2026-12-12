@@ -31,6 +31,13 @@ dependencies {
     testRuntimeOnly(libs.junit.platform.launcher)
 }
 
+sourceSets {
+    test {
+        // The shared vectors in spec/vectors also drive the web demo's tests.
+        resources.srcDir("../spec")
+    }
+}
+
 tasks.test {
     useJUnitPlatform()
 }

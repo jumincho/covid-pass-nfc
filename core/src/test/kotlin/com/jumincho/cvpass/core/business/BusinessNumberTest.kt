@@ -20,7 +20,7 @@ class BusinessNumberTest {
 
     @Test
     fun `adds the carry of the ninth digit to the checksum`() {
-        // 124-81-00998: the weighted sum is 118; the ninth digit contributes ⌊9 × 5 / 10⌋ = 4
+        // 124-81-00998: the weighted sum is 118. The ninth digit contributes ⌊9 × 5 / 10⌋ = 4
         // more, so the check digit is (10 - 122 % 10) % 10 = 8. Without the carry it would be 2.
         assertEquals(8, BusinessNumber.checkDigit("124810099"))
     }
