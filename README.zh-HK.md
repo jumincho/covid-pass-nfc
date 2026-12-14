@@ -272,3 +272,7 @@ CV-PASS 是全北國立大學（JBNU）的團隊項目。本項目於 2021 年 1
 ## 授權
 
 源代碼以 [MIT 授權條款](LICENSE)發布。`docs/presentation.pptx` 的簡報投影片仍由團隊共同擁有。示範使用了 Pretendard 及 Galmuri 字型，兩者均採用 SIL Open Font License，授權文件位於 [`web/public/licenses`](web/public/licenses)。
+
+## 鳴謝
+
+本項目 2026 年 12 月的重製（包括示範頁面和這些 README）由 Claude 在 Claude Duet 中完成，使用了 [Claude Duet promotional credit (December offer)](https://support.claude.com/en/articles/18709048-claude-duet-promotional-credit-december-offer)。

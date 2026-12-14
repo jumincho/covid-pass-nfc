@@ -272,3 +272,7 @@ CV-PASS は全北大学校（JBNU）のチームプロジェクトです。2021�
 ## ライセンス
 
 ソースコードは [MIT ライセンス](LICENSE)で公開しています。`docs/presentation.pptx` の発表スライドは引き続きチームの共同所有です。デモでは SIL Open Font License の Pretendard と Galmuri のフォントを使っており、それぞれのライセンスは [`web/public/licenses`](web/public/licenses) にあります。
+
+## クレジット
+
+2026 年 12 月のリメイク（デモページとこれらの README を含む）は Claude が Claude Duet で行い、[Claude Duet promotional credit (December offer)](https://support.claude.com/en/articles/18709048-claude-duet-promotional-credit-december-offer) を利用しました。

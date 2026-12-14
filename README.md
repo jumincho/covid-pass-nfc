@@ -354,3 +354,8 @@ The source code is released under the [MIT License](LICENSE). The presentation s
 `docs/presentation.pptx` remain jointly owned by the team. The demo uses the Pretendard and
 Galmuri fonts under the SIL Open Font License, with their licenses in
 [`web/public/licenses`](web/public/licenses).
+
+## Credits
+
+The December 2026 remake of this project, including the demo page and these READMEs, was done
+by Claude in Claude Duet, using the [Claude Duet promotional credit (December offer)](https://support.claude.com/en/articles/18709048-claude-duet-promotional-credit-december-offer).

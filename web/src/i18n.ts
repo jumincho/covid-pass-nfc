@@ -457,21 +457,26 @@ const en: Strings = {
 
 export const STRINGS: Record<Lang, Strings> = { ko, en };
 
-/** The page language: a saved choice, then the browser's preference. */
+/**
+ * Where the language picked with the toggle is kept. Earlier versions used another key, which is
+ * no longer read, so every visitor starts in English once.
+ */
+const LANG_KEY = 'covid-pass-nfc.language';
+
+/** The page language: a choice saved from the toggle, otherwise English. */
 export function initialLang(): Lang {
   try {
-    const saved = localStorage.getItem('cvpass-demo-lang');
+    const saved = localStorage.getItem(LANG_KEY);
     if (saved === 'ko' || saved === 'en') return saved;
   } catch {
     // Storage can be unavailable in private windows.
   }
-  const preferred = navigator.languages.length > 0 ? navigator.languages : [navigator.language];
-  return preferred.some((tag) => tag.toLowerCase().startsWith('ko')) ? 'ko' : 'en';
+  return 'en';
 }
 
 export function saveLang(lang: Lang): void {
   try {
-    localStorage.setItem('cvpass-demo-lang', lang);
+    localStorage.setItem(LANG_KEY, lang);
   } catch {
     // Ignored: the choice simply is not remembered.
   }
