@@ -1,0 +1,256 @@
+{
+  "normalizeName": [
+    {
+      "input": "  카페   전주 ",
+      "name": "카페 전주"
+    },
+    {
+      "input": "Cafe\tJeonju",
+      "name": "Cafe Jeonju"
+    },
+    {
+      "input": "",
+      "name": null
+    },
+    {
+      "input": "   ",
+      "name": null
+    },
+    {
+      "input": "카페\u0007전주",
+      "name": null
+    },
+    {
+      "input": "가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가",
+      "name": "가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가"
+    },
+    {
+      "input": "가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가",
+      "name": null
+    }
+  ],
+  "encode": [
+    {
+      "id": "1248100998",
+      "name": "카페 전주",
+      "payload": "{\"v\":1,\"id\":\"1248100998\",\"name\":\"카페 전주\"}"
+    },
+    {
+      "id": "1234567891",
+      "name": "Cafe Jeonju",
+      "payload": "{\"v\":1,\"id\":\"1234567891\",\"name\":\"Cafe Jeonju\"}"
+    },
+    {
+      "id": "1234567891",
+      "name": "Bar \"Hanok\"",
+      "payload": "{\"v\":1,\"id\":\"1234567891\",\"name\":\"Bar \\\"Hanok\\\"\"}"
+    },
+    {
+      "id": "1234567891",
+      "name": "C:\\Cafe",
+      "payload": "{\"v\":1,\"id\":\"1234567891\",\"name\":\"C:\\\\Cafe\"}"
+    }
+  ],
+  "decode": [
+    {
+      "payloadUtf8": "{\"v\":1,\"id\":\"1248100998\",\"name\":\"카페 전주\"}",
+      "result": {
+        "type": "success",
+        "id": "1248100998",
+        "name": "카페 전주"
+      }
+    },
+    {
+      "payloadUtf8": "{\"name\":\"카페 전주\",\"id\":\"1248100998\",\"v\":1,\"menu\":[1,2]}",
+      "result": {
+        "type": "success",
+        "id": "1248100998",
+        "name": "카페 전주"
+      }
+    },
+    {
+      "payloadUtf8": " { \"v\" : 1 , \"id\" : \"124-81-00998\" , \"name\" : \"  카페  전주 \" } ",
+      "result": {
+        "type": "success",
+        "id": "1248100998",
+        "name": "카페 전주"
+      }
+    },
+    {
+      "payloadUtf8": "{\"v\":1,\"id\":\"1234567891\",\"name\":\"Bar \\\"Hanok\\\" \\u2615\"}",
+      "result": {
+        "type": "success",
+        "id": "1234567891",
+        "name": "Bar \"Hanok\" ☕"
+      }
+    },
+    {
+      "payloadUtf8": "{\"v\":2,\"id\":\"1248100998\",\"name\":\"카페 전주\"}",
+      "result": {
+        "type": "unsupportedVersion",
+        "version": 2
+      }
+    },
+    {
+      "payloadUtf8": "{\"v\":0,\"id\":\"1248100998\",\"name\":\"카페 전주\"}",
+      "result": {
+        "type": "malformed",
+        "reason": "BAD_VERSION"
+      }
+    },
+    {
+      "payloadUtf8": "{\"v\":-1,\"id\":\"1248100998\",\"name\":\"카페 전주\"}",
+      "result": {
+        "type": "malformed",
+        "reason": "BAD_VERSION"
+      }
+    },
+    {
+      "payloadUtf8": "{\"v\":\"1\",\"id\":\"1248100998\",\"name\":\"카페 전주\"}",
+      "result": {
+        "type": "malformed",
+        "reason": "BAD_VERSION"
+      }
+    },
+    {
+      "payloadUtf8": "{\"v\":1.0,\"id\":\"1248100998\",\"name\":\"카페 전주\"}",
+      "result": {
+        "type": "malformed",
+        "reason": "BAD_VERSION"
+      }
+    },
+    {
+      "payloadUtf8": "{\"v\":1.5,\"id\":\"1248100998\",\"name\":\"카페 전주\"}",
+      "result": {
+        "type": "malformed",
+        "reason": "BAD_VERSION"
+      }
+    },
+    {
+      "payloadUtf8": "{\"v\":99999999999,\"id\":\"1248100998\",\"name\":\"카페 전주\"}",
+      "result": {
+        "type": "malformed",
+        "reason": "BAD_VERSION"
+      }
+    },
+    {
+      "payloadUtf8": "{\"v\":true,\"id\":\"1248100998\",\"name\":\"카페 전주\"}",
+      "result": {
+        "type": "malformed",
+        "reason": "BAD_VERSION"
+      }
+    },
+    {
+      "payloadUtf8": "{\"v\":null,\"id\":\"1248100998\",\"name\":\"카페 전주\"}",
+      "result": {
+        "type": "malformed",
+        "reason": "BAD_VERSION"
+      }
+    },
+    {
+      "payloadUtf8": "{\"id\":\"1248100998\",\"name\":\"카페 전주\"}",
+      "result": {
+        "type": "malformed",
+        "reason": "BAD_VERSION"
+      }
+    },
+    {
+      "payloadUtf8": "[1,2,3]",
+      "result": {
+        "type": "malformed",
+        "reason": "NOT_JSON"
+      }
+    },
+    {
+      "payloadUtf8": "\"cafe\"",
+      "result": {
+        "type": "malformed",
+        "reason": "NOT_JSON"
+      }
+    },
+    {
+      "payloadUtf8": "카페 전주",
+      "result": {
+        "type": "malformed",
+        "reason": "NOT_JSON"
+      }
+    },
+    {
+      "payloadUtf8": "{\"v\":1,\"id\":\"1248100998\",\"name\":\"카페 전주\",}",
+      "result": {
+        "type": "malformed",
+        "reason": "NOT_JSON"
+      }
+    },
+    {
+      "payloadUtf8": "",
+      "result": {
+        "type": "malformed",
+        "reason": "NOT_JSON"
+      }
+    },
+    {
+      "payloadHex": "7b2276223a312c226964223aff7d",
+      "result": {
+        "type": "malformed",
+        "reason": "NOT_UTF8"
+      }
+    },
+    {
+      "payloadHex": "c328",
+      "result": {
+        "type": "malformed",
+        "reason": "NOT_UTF8"
+      }
+    },
+    {
+      "payloadHex": "616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161",
+      "result": {
+        "type": "malformed",
+        "reason": "TOO_LARGE"
+      }
+    },
+    {
+      "payloadUtf8": "{\"v\":1,\"id\":\"1248100997\",\"name\":\"카페 전주\"}",
+      "result": {
+        "type": "malformed",
+        "reason": "BAD_BUSINESS_NUMBER"
+      }
+    },
+    {
+      "payloadUtf8": "{\"v\":1,\"id\":1248100998,\"name\":\"카페 전주\"}",
+      "result": {
+        "type": "malformed",
+        "reason": "BAD_BUSINESS_NUMBER"
+      }
+    },
+    {
+      "payloadUtf8": "{\"v\":1,\"name\":\"카페 전주\"}",
+      "result": {
+        "type": "malformed",
+        "reason": "BAD_BUSINESS_NUMBER"
+      }
+    },
+    {
+      "payloadUtf8": "{\"v\":1,\"id\":\"1248100998\",\"name\":\"   \"}",
+      "result": {
+        "type": "malformed",
+        "reason": "BAD_NAME"
+      }
+    },
+    {
+      "payloadUtf8": "{\"v\":1,\"id\":\"1248100998\",\"name\":\"가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가\"}",
+      "result": {
+        "type": "malformed",
+        "reason": "BAD_NAME"
+      }
+    },
+    {
+      "payloadUtf8": "{\"v\":1,\"id\":\"1248100998\",\"name\":7}",
+      "result": {
+        "type": "malformed",
+        "reason": "BAD_NAME"
+      }
+    }
+  ]
+}
